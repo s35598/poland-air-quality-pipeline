@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: stg_gios_stations
+    description: Cleaned GIOŚ monitoring station data
+    columns:
+      - name: station_id
+        description: Unique station identifier
+        data_tests:
+          - unique
+          - not_null
+      - name: latitude
+        description: Geographic latitude
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 49.0
+              max_value: 55.0
+      - name: longitude
+        description: Geographic longitude
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 14.0
+              max_value: 24.5
+
+  - name: stg_gios_measurements
+    description: Cleaned GIOŚ air quality measurements
+    columns:
+      - name: station_id
+        description: Station identifier
+        data_tests:
+          - not_null
+      - name: param_code
+        description: Pollutant code
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['PM10', 'PM2.5', 'PM25', 'NO2', 'SO2', 'O3', 'CO', 'C6H6', 'NO', 'NOX']
+      - name: value_ug_m3
+        description: Measurement value in µg/m³
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 1000
+
+  - name: stg_open_meteo_air_quality
+    description: Cleaned Open-Meteo air quality data
+    columns:
+      - name: city
+        description: City name
+        data_tests:
+          - not_null
+      - name: measured_at
+        description: Measurement timestamp
+        data_tests:
+          - not_null
+
+  - name: stg_open_meteo_weather
+    description: Cleaned Open-Meteo weather data
+    columns:
+      - name: city
+        description: City name
+        data_tests:
+          - not_null
+      - name: measured_at
+        description: Measurement timestamp
+        data_tests:
+          - not_null

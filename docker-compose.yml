@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  pipeline:
+    build:
+      context: .
+      target: production
+    volumes:
+      - ./data:/app/data
+    environment:
+      - LOG_LEVEL=INFO
+    command: python -m src.orchestration.cli run
+
+  dashboard:
+    build:
+      context: .
+      target: dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - STREAMLIT_SERVER_PORT=8501
+    depends_on:
+      - pipeline

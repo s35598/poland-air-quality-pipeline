@@ -1,0 +1,8 @@
+[
+  {"station_id": 14, "calc_date": "2024-12-15T12:00:00", "index_level_name": "Moderate", "so2_index_level": "Good", "no2_index_level": "Moderate", "pm10_index_level": "Good", "pm25_index_level": "Moderate", "o3_index_level": "Good"},
+  {"station_id": 544, "calc_date": "2024-12-15T12:00:00", "index_level_name": "Good", "so2_index_level": "Good", "no2_index_level": "Good", "pm10_index_level": "Good", "pm25_index_level": "Good", "o3_index_level": "Good"},
+  {"station_id": 10121, "calc_date": "2024-12-15T12:00:00", "index_level_name": "Unhealthy", "so2_index_level": "Good", "no2_index_level": "Moderate", "pm10_index_level": "Unhealthy", "pm25_index_level": "Unhealthy", "o3_index_level": "Good"},
+  {"station_id": 10124, "calc_date": "2024-12-15T12:00:00", "index_level_name": "Moderate", "so2_index_level": "Good", "no2_index_level": "Unhealthy", "pm10_index_level": "Moderate", "pm25_index_level": "Moderate", "o3_index_level": "Good"},
+  {"station_id": 11363, "calc_date": "2024-12-15T12:00:00", "index_level_name": "Good", "so2_index_level": "Good", "no2_index_level": "Good", "pm10_index_level": "Good", "pm25_index_level": "Good", "o3_index_level": "Good"},
+  {"station_id": 11359, "calc_date": "2024-12-15T12:00:00", "index_level_name": "Good", "so2_index_level": "Good", "no2_index_level": "Good", "pm10_index_level": "Good", "pm25_index_level": "Good", "o3_index_level": "Good"}
+]

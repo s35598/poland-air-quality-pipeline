@@ -1,0 +1,62 @@
+[
+  {
+    "id": 14,
+    "station_name": "Warszawa-Komunikacyjna",
+    "gegr_lat": "52.219167",
+    "gegr_lon": "21.004167",
+    "city_id": 719,
+    "city_name": "Warszawa",
+    "commune_name": "Warszawa",
+    "province_name": "MAZOWIECKIE"
+  },
+  {
+    "id": 544,
+    "station_name": "Warszawa-Ursynów",
+    "gegr_lat": "52.160833",
+    "gegr_lon": "21.038056",
+    "city_id": 719,
+    "city_name": "Warszawa",
+    "commune_name": "Warszawa",
+    "province_name": "MAZOWIECKIE"
+  },
+  {
+    "id": 10121,
+    "station_name": "Kraków-Bulwarowa",
+    "gegr_lat": "50.069308",
+    "gegr_lon": "20.053492",
+    "city_id": 253,
+    "city_name": "Kraków",
+    "commune_name": "Kraków",
+    "province_name": "MAŁOPOLSKIE"
+  },
+  {
+    "id": 10124,
+    "station_name": "Kraków-Kurdwanów",
+    "gegr_lat": "50.013792",
+    "gegr_lon": "19.976733",
+    "city_id": 253,
+    "city_name": "Kraków",
+    "commune_name": "Kraków",
+    "province_name": "MAŁOPOLSKIE"
+  },
+  {
+    "id": 11363,
+    "station_name": "Wrocław-Korzeniowskiego",
+    "gegr_lat": "51.129378",
+    "gegr_lon": "17.029250",
+    "city_id": 755,
+    "city_name": "Wrocław",
+    "commune_name": "Wrocław",
+    "province_name": "DOLNOŚLĄSKIE"
+  },
+  {
+    "id": 11359,
+    "station_name": "Wrocław-Bartnicza",
+    "gegr_lat": "51.115044",
+    "gegr_lon": "17.141261",
+    "city_id": 755,
+    "city_name": "Wrocław",
+    "commune_name": "Wrocław",
+    "province_name": "DOLNOŚLĄSKIE"
+  }
+]
