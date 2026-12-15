@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: int_hourly_air_quality
+    description: Hourly air quality aggregates combining GIOŚ and Open-Meteo sources
+    columns:
+      - name: city
+        description: City name
+        data_tests:
+          - not_null
+      - name: measured_hour
+        description: Measurement hour (truncated timestamp)
+        data_tests:
+          - not_null
+      - name: pm10_ug_m3
+        description: Average PM10 concentration
+      - name: pm25_ug_m3
+        description: Average PM2.5 concentration
+
+  - name: int_air_quality_weather
+    description: Air quality data joined with weather conditions
+    columns:
+      - name: city
+        description: City name
+        data_tests:
+          - not_null
+      - name: measured_hour
+        description: Measurement hour
+        data_tests:
+          - not_null

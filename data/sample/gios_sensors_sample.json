@@ -1,0 +1,12 @@
+[
+  {"id": 92, "station_id": 14, "param_name": "pył zawieszony PM10", "param_formula": "PM10", "param_code": "PM10", "id_param": 3},
+  {"id": 93, "station_id": 14, "param_name": "pył zawieszony PM2.5", "param_formula": "PM2.5", "param_code": "PM2.5", "id_param": 69},
+  {"id": 94, "station_id": 14, "param_name": "dwutlenek azotu", "param_formula": "NO2", "param_code": "NO2", "id_param": 6},
+  {"id": 95, "station_id": 544, "param_name": "pył zawieszony PM10", "param_formula": "PM10", "param_code": "PM10", "id_param": 3},
+  {"id": 96, "station_id": 544, "param_name": "pył zawieszony PM2.5", "param_formula": "PM2.5", "param_code": "PM2.5", "id_param": 69},
+  {"id": 97, "station_id": 10121, "param_name": "pył zawieszony PM10", "param_formula": "PM10", "param_code": "PM10", "id_param": 3},
+  {"id": 98, "station_id": 10121, "param_name": "pył zawieszony PM2.5", "param_formula": "PM2.5", "param_code": "PM2.5", "id_param": 69},
+  {"id": 99, "station_id": 10124, "param_name": "dwutlenek azotu", "param_formula": "NO2", "param_code": "NO2", "id_param": 6},
+  {"id": 100, "station_id": 11363, "param_name": "pył zawieszony PM10", "param_formula": "PM10", "param_code": "PM10", "id_param": 3},
+  {"id": 101, "station_id": 11359, "param_name": "pył zawieszony PM2.5", "param_formula": "PM2.5", "param_code": "PM2.5", "id_param": 69}
+]

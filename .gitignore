@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# DuckDB
+*.duckdb
+*.duckdb.wal
+
+# Data directories (keep sample)
+data/raw/
+data/staging/
+data/marts/
+!data/sample/
+
+# dbt
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+dbt_project/package-lock.yml

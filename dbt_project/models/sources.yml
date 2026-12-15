@@ -1,0 +1,86 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw data extracted from GIOŚ and Open-Meteo APIs
+    schema: raw
+    tables:
+      - name: gios_stations
+        description: GIOŚ air quality monitoring stations across Poland
+        columns:
+          - name: id
+            description: Station unique identifier
+          - name: station_name
+            description: Name of the monitoring station
+          - name: gegr_lat
+            description: Geographic latitude
+          - name: gegr_lon
+            description: Geographic longitude
+          - name: city_name
+            description: City where station is located
+          - name: province_name
+            description: Province (voivodeship) name
+
+      - name: gios_sensors
+        description: Sensors installed at GIOŚ monitoring stations
+        columns:
+          - name: id
+            description: Sensor unique identifier
+          - name: station_id
+            description: Station where sensor is installed
+          - name: param_code
+            description: Parameter code (PM10, PM2.5, NO2, etc.)
+          - name: param_name
+            description: Full parameter name
+
+      - name: gios_measurements
+        description: Air quality measurements from GIOŚ sensors
+        columns:
+          - name: station_id
+            description: Station identifier
+          - name: sensor_id
+            description: Sensor identifier
+          - name: param_code
+            description: Pollutant parameter code
+          - name: date
+            description: Measurement timestamp
+          - name: value
+            description: Measured value in µg/m³
+
+      - name: gios_aqi
+        description: Air Quality Index values from GIOŚ
+        columns:
+          - name: station_id
+            description: Station identifier
+          - name: calc_date
+            description: Index calculation timestamp
+          - name: index_level_name
+            description: Overall AQI level
+
+      - name: open_meteo_air_quality
+        description: Air quality data from Open-Meteo API
+        columns:
+          - name: city
+            description: City name
+          - name: timestamp
+            description: Measurement timestamp
+          - name: pm10
+            description: PM10 concentration (µg/m³)
+          - name: pm2_5
+            description: PM2.5 concentration (µg/m³)
+          - name: no2
+            description: NO2 concentration (µg/m³)
+
+      - name: open_meteo_weather
+        description: Weather data from Open-Meteo API for correlation
+        columns:
+          - name: city
+            description: City name
+          - name: timestamp
+            description: Measurement timestamp
+          - name: temperature_c
+            description: Temperature in Celsius
+          - name: wind_speed_kmh
+            description: Wind speed in km/h
+          - name: humidity_pct
+            description: Relative humidity percentage

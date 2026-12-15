@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: mart_daily_air_quality
+    description: >
+      Daily air quality metrics by city, the core analytics table.
+      Contains PM10, PM2.5, NO2, SO2, and O3 daily aggregates.
+    columns:
+      - name: city
+        description: City name
+        data_tests:
+          - not_null
+      - name: measurement_date
+        description: Date of measurement
+        data_tests:
+          - not_null
+      - name: pm25_avg
+        description: Daily average PM2.5 in µg/m³
+      - name: pm10_avg
+        description: Daily average PM10 in µg/m³
+      - name: data_completeness_pct
+        description: Percentage of expected hourly readings available
+        data_tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 100
+
+  - name: mart_who_exceedances
+    description: >
+      WHO Air Quality Guideline exceedance tracking.
+      Shows days where pollution exceeded WHO 2021 recommended limits.
+    columns:
+      - name: city
+        description: City name
+        data_tests:
+          - not_null
+      - name: measurement_date
+        description: Date
+        data_tests:
+          - not_null
+      - name: pm25_exceeds_who
+        description: Flag (1/0) if PM2.5 exceeded 15 µg/m³
+      - name: pm10_exceeds_who
+        description: Flag (1/0) if PM10 exceeded 45 µg/m³
+      - name: pm25_level
+        description: Categorical severity level for PM2.5
+        data_tests:
+          - accepted_values:
+              values:
+                - 'No data'
+                - 'Good (WHO compliant)'
+                - 'Moderate'
+                - 'Unhealthy for sensitive'
+                - 'Unhealthy'
+                - 'Very unhealthy'
+
+  - name: mart_pollution_weather_correlation
+    description: >
+      Combined pollution and weather data for correlation analysis.
+      Useful for understanding how temperature and wind affect air quality.
+    columns:
+      - name: city
+        description: City name
+        data_tests:
+          - not_null
+      - name: measurement_date
+        description: Date
+        data_tests:
+          - not_null
+      - name: inversion_risk
+        description: Temperature inversion risk category
+
+  - name: mart_station_ranking
+    description: >
+      City rankings by air quality. Compares cities on average pollution,
+      WHO exceedance days, and overall air quality score.
+    columns:
+      - name: city
+        description: City name
+        data_tests:
+          - unique
+          - not_null
+      - name: overall_rank
+        description: Overall ranking (1 = cleanest air)
+      - name: air_quality_grade
+        description: Letter grade (Excellent to Very Poor)
